@@ -1,3 +1,5 @@
+"""Module `model_service` providing: run_model_for_city."""
+
 from inference.predict import predict_outbreak
 # map region ids to city names
 CITY_REGION_MAP = {

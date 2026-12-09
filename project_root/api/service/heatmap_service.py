@@ -1,3 +1,5 @@
+"""Module `heatmap_service` providing: generate_heatmap."""
+
 def generate_heatmap(cities):
 
     heatmap = []
