@@ -1,3 +1,5 @@
+"""Module `disease_data`."""
+
 DISEASE_PRECAUTIONS = {
 
     "Dengue": [
