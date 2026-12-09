@@ -1,3 +1,5 @@
+"""Module `city_data`."""
+
 CITIES = {
     "Delhi": {
         "region_id": 0,

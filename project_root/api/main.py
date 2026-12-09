@@ -1,3 +1,5 @@
+"""Module `main` providing: warmup_model, CityRequest, predict_from_csv, read_root, predict, get_all_predictions."""
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
@@ -96,12 +98,12 @@ def predict_from_csv(city_name: str) -> dict:
     spike_fever    = (fever    / (base_fever    + 1))
     spike_cough    = (cough    / (base_cough    + 1))
     spike_diarrhea = (diarrhea / (base_diarrhea + 1))
-    
+
     # If spike is 1.0 (normal), risk should be low (~10-15%)
     # If spike is 4.0+ (4x average), risk should be high (>80%)
     max_spike = max(spike_fever, spike_cough, spike_diarrhea)
     avg_spike = (spike_fever + spike_cough + spike_diarrhea) / 3.0
-    
+
     # Formula: Baseline 10% + 20% for every 'x' above average
     # If max_spike is 1.2, risk = 10 + (0.2 * 20) = 14%
     # If max_spike is 5.0, risk = 10 + (4.0 * 20) = 90%
