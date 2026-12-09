@@ -1,3 +1,5 @@
+"""Module `schemas` providing: Disease, City, OutbreakResponse."""
+
 from pydantic import BaseModel
 from typing import List
 
